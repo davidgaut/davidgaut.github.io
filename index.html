@@ -44,18 +44,17 @@
 </script>
 <style>
   :root {
-    --ground: #FCFCFD;
+    --bg: #FCFCFD;
     --surface: #F4F5F7;
-    --ink: #15181D;
+    --fg: #15181D;
     --muted: #5C6675;
     --faint: #7C8697;
-    --rule: #E1E4E9;
+    --line: #E1E4E9;
     --accent: #1D5D78;
     --accent-soft: #E8F0F4;
 
     --serif: "Iowan Old Style", Charter, "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
     --fs-xs: 0.6875rem;
     --fs-sm: 0.8125rem;
@@ -68,24 +67,24 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --ground: #0F1216;
+      --bg: #0F1216;
       --surface: #161A20;
-      --ink: #E7EAEE;
+      --fg: #E7EAEE;
       --muted: #98A2B0;
       --faint: #7E8998;
-      --rule: #252B33;
+      --line: #252B33;
       --accent: #79B9D2;
       --accent-soft: #16242C;
     }
   }
 
   :root[data-theme="dark"] {
-    --ground: #0F1216;
+    --bg: #0F1216;
     --surface: #161A20;
-    --ink: #E7EAEE;
+    --fg: #E7EAEE;
     --muted: #98A2B0;
     --faint: #7E8998;
-    --rule: #252B33;
+    --line: #252B33;
     --accent: #79B9D2;
     --accent-soft: #16242C;
   }
@@ -93,8 +92,8 @@
   * { box-sizing: border-box; }
 
   body {
-    background: var(--ground);
-    color: var(--ink);
+    background: var(--bg);
+    color: var(--fg);
     font-family: var(--serif);
     font-size: var(--fs-base);
     line-height: 1.6;
@@ -129,7 +128,6 @@
     align-items: start;
   }
 
-  /* ---------- identity rail ---------- */
 
   .rail { position: sticky; top: 3.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
 
@@ -150,24 +148,10 @@
     margin: 0;
   }
 
-  .bio { font-size: var(--fs-md); color: var(--ink); margin: 0; }
+  .bio { font-size: var(--fs-md); color: var(--fg); margin: 0; }
 
-  .links { display: flex; flex-direction: column; gap: 0.375rem; font-family: var(--sans); font-size: var(--fs-sm); margin: 0; padding: 0; list-style: none; }
-  .links a { border-bottom: none; display: inline-flex; gap: 0.5rem; align-items: baseline; }
-  .links a:hover .link-label { border-bottom: 1px solid var(--accent); }
-  .link-key { color: var(--faint); font-family: var(--mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; min-width: 4.5rem; }
+  .links { font-family: var(--sans); font-size: var(--fs-sm); color: var(--muted); line-height: 1.8; margin: 0; }
 
-  .disclaimer {
-    font-family: var(--sans);
-    font-size: var(--fs-xs);
-    line-height: 1.5;
-    color: var(--faint);
-    border-top: 1px solid var(--rule);
-    padding-top: 0.875rem;
-    margin: 0.5rem 0 0;
-  }
-
-  /* ---------- content column ---------- */
 
   .content { display: flex; flex-direction: column; gap: 3.25rem; min-width: 0; }
 
@@ -182,12 +166,11 @@
     color: var(--faint);
     margin: 0;
     padding-bottom: 0.625rem;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--line);
   }
 
   .section-note { font-family: var(--sans); font-size: var(--fs-sm); color: var(--muted); margin: -0.5rem 0 0; }
 
-  /* ---------- entries with mono spine ---------- */
 
   .entries { display: flex; flex-direction: column; gap: 1.5rem; }
 
@@ -198,12 +181,11 @@
   .entry-meta {
     grid-column: 2;
     grid-row: 1;
-    font-family: var(--mono);
-    font-size: var(--fs-xs);
+    font-family: var(--sans);
+    font-size: var(--fs-sm);
     color: var(--faint);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    letter-spacing: 0.02em;
   }
 
   .entry-body { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0.375rem; }
@@ -211,66 +193,23 @@
   .venue { font-family: var(--sans); font-size: var(--fs-sm); color: var(--muted); font-style: normal; }
   .venue em { font-style: italic; }
 
-  .summary { font-size: var(--fs-md); color: var(--ink); margin: 0; max-width: 62ch; }
+  .summary { font-size: var(--fs-md); color: var(--fg); margin: 0; max-width: 62ch; }
 
   .aux { font-family: var(--sans); font-size: var(--fs-sm); color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-  /* ---------- dataset cards ---------- */
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .prose { font-size: var(--fs-md); margin: 0; max-width: 62ch; }
 
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    padding: 1.125rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
+  .plain-list { font-size: var(--fs-md); margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; max-width: 62ch; }
 
-  .card-title { font-size: var(--fs-base); font-weight: 600; margin: 0; line-height: 1.3; }
-  .card-desc { font-size: var(--fs-sm); color: var(--muted); margin: 0; font-family: var(--sans); line-height: 1.5; }
-  .card-spec {
-    font-family: var(--mono);
-    font-size: var(--fs-xs);
-    color: var(--faint);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
-    border-top: 1px solid var(--rule);
-    padding-top: 0.5rem;
-    margin-top: auto;
-  }
-
-  /* ---------- tables ---------- */
-
-  .table-wrap { overflow-x: auto; }
-
-  table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: var(--fs-sm); }
-  th {
-    text-align: left;
-    font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--faint);
-    font-weight: 600;
-    padding: 0 1.25rem 0.5rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  td { padding: 0.5rem 1.25rem 0.5rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; color: var(--ink); }
-  td:last-child, th:last-child { padding-right: 0; text-align: right; }
-  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: var(--fs-xs); color: var(--faint); white-space: nowrap; letter-spacing: 0.02em; }
-  .rank { color: var(--accent); font-family: var(--mono); font-size: var(--fs-xs); white-space: nowrap; }
-
-  /* ---------- background timeline ---------- */
+  .updated { font-family: var(--sans); font-size: var(--fs-xs); color: var(--faint); margin: 0; }
 
   .cv-list { display: flex; flex-direction: column; gap: 0.75rem; }
   .cv-row { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1.5rem; align-items: baseline; }
   .cv-what { font-family: var(--sans); font-size: var(--fs-md); margin: 0; }
   .cv-what strong { font-weight: 600; }
-  .cv-when { font-family: var(--mono); font-size: var(--fs-xs); color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cv-when { font-family: var(--sans); font-size: var(--fs-sm); color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  /* ---------- responsive ---------- */
 
   @media (max-width: 60rem) {
     .page { grid-template-columns: 1fr; gap: 2.75rem; padding: 2.5rem 1.25rem 4rem; }
@@ -289,18 +228,18 @@
     <h1 class="name">David Gauthier</h1>
     <p class="role">Research Economist<br>Banque de France — Financial Stability Directorate</p>
 
-    <p class="bio">I work on credit, risk premia and the business cycle, and on how central bank communication shapes the expectations that move markets. To study these questions I build datasets from unstructured sources — speeches, news archives, transcripts — and use them to measure how information travels through the economy.</p>
+    <p class="bio">I work on credit, risk premia and the business cycle, and on how central bank communication shapes market expectations. Much of this starts with building data: I turn speeches, news archives and transcripts into datasets, then use them to measure what markets learn from central banks and from the news.</p>
 
-    <ul class="links">
-      <li><a href="cv.pdf" data-goatcounter-click="download-cv.pdf"><span class="link-key">CV</span><span class="link-label">PDF</span></a></li>
-      <li><a href="https://scholar.google.com/citations?user=FQstpaoAAAAJ"><span class="link-key">Scholar</span><span class="link-label">Google Scholar</span></a></li>
-      <li><a href="https://github.com/davidgaut"><span class="link-key">Code</span><span class="link-label">github.com/davidgaut</span></a></li>
-      <li><a href="https://www.kaggle.com/davidgauthier"><span class="link-key">Data</span><span class="link-label">kaggle.com/davidgauthier</span></a></li>
-      <li><a href="mailto:david.victor.gauthier@gmail.com"><span class="link-key">Email</span><span class="link-label">david.victor.gauthier@gmail.com</span></a></li>
-    </ul>
+    <p class="links"><a href="cv.pdf" data-goatcounter-click="download-cv.pdf">CV</a> · <a href="https://scholar.google.com/citations?user=FQstpaoAAAAJ">Google Scholar</a> · <a href="https://github.com/davidgaut">GitHub</a> · <a href="https://www.kaggle.com/davidgauthier">Kaggle</a><br>
+      <a href="mailto:david.victor.gauthier@gmail.com">david.victor.gauthier@gmail.com</a></p>
   </header>
 
   <main class="content">
+
+    <section>
+      <h2>Recent</h2>
+      <p class="prose">December 2026: new Banque de France working paper on fire sales and financial contagion (<a href="https://www.banque-france.fr/system/files/2026-12/WP1075.pdf" data-goatcounter-click="download-bdf-wp1075.pdf">WP 1075</a>).</p>
+    </section>
 
     <section>
       <h2>Working papers</h2>
@@ -337,7 +276,7 @@
           <span class="entry-meta">2022</span>
           <div class="entry-body">
             <p class="venue">with Yvan Bécard · <em>American Economic Journal: Macroeconomics</em> 14(1), 83–103</p>
-            <p class="summary">Collateral shocks — changes in the financial sector's ability to redeploy collateral — are the dominant source of US business cycles. The estimated shock tracks measured lending standards and market sentiment.</p>
+            <p class="summary">Shocks to the financial sector's ability to redeploy collateral are the dominant source of US business cycles. The estimated shock tracks measured lending standards and market sentiment.</p>
             <p class="aux"><a href="https://drive.google.com/file/d/1EjGKegDPfYqZpjddF_WfquKmc5Ca89vI/view">Appendix</a><a href="https://www.openicpsr.org/openicpsr/project/120103/version/V2/view">Replication code</a></p>
           </div>
         </article>
@@ -366,7 +305,7 @@
           <span class="entry-meta">2025</span>
           <div class="entry-body">
             <p class="venue"><em>Macroeconomic Dynamics</em> 29, e42</p>
-            <p class="summary">Identifies bank credit-supply shocks from the composition of firms' debt — only bank shocks move loans and bonds in opposite directions. They account for a third of output fluctuations and predict the corporate bond spread.</p>
+            <p class="summary">Identifies bank credit-supply shocks from the composition of firms' debt: only bank shocks move loans and bonds in opposite directions. They account for a third of output fluctuations and predict the corporate bond spread.</p>
             <p class="aux"><a href="https://drive.google.com/file/d/11tGEVmdXid9sDMc4VQ_Ngh_enJO9_W8Q/view">PDF</a><a href="https://drive.google.com/file/d/1ljhhlLHcSDJIYjpwTc8thgnNArozPcq3/view">Appendix</a><a href="https://bankunderground.co.uk/2020/10/22/financial-shocks-reopening-the-case/">Bank Underground</a></p>
           </div>
         </article>
@@ -376,87 +315,23 @@
 
     <section>
       <h2>Public datasets</h2>
-      <p class="section-note">Corpora I built for research and released openly. Hosted on Kaggle; free to download and reuse with attribution.</p>
-      <div class="cards">
-
-        <div class="card">
-          <h3 class="card-title"><a href="https://www.kaggle.com/datasets/davidgauthier/central-bank-speeches">Central Bank Speeches</a></h3>
-          <p class="card-desc">A curated corpus of central bankers' speeches, cleaned and aligned across institutions.</p>
-          <p class="card-spec">1997– · 8 institutions · euro area, US, UK, JP, CA, SE, CH, AT</p>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title"><a href="https://www.kaggle.com/datasets/davidgauthier/fomc-conferences">FOMC Press Conferences</a></h3>
-          <p class="card-desc">The Chair's answers in FOMC press conferences, in both text and audio.</p>
-          <p class="card-spec">2015– · text + audio</p>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title"><a href="https://www.kaggle.com/datasets/davidgauthier/macro-announcements">Macro Announcements</a></h3>
-          <p class="card-desc">Macroeconomic data releases paired with the consensus forecast preceding each one.</p>
-          <p class="card-spec">releases + consensus + forecasts</p>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title"><a href="https://www.kaggle.com/datasets/davidgauthier/glassdoor-job-reviews">Glassdoor Job Reviews</a></h3>
-          <p class="card-desc">Job descriptions and employee ratings across work-life balance, income, culture and other criteria. Released in two parts.</p>
-          <p class="card-spec">2008– · UK · <a href="https://www.kaggle.com/datasets/davidgauthier/glassdoor-job-reviews">part 1</a> · <a href="https://www.kaggle.com/datasets/davidgauthier/glassdoor-job-reviews-2">part 2</a></p>
-        </div>
-
-      </div>
+      <p class="section-note">Corpora I built for my research and put on Kaggle, free to download and reuse with attribution.</p>
+      <ul class="plain-list">
+        <li><a href="https://www.kaggle.com/datasets/davidgauthier/central-bank-speeches">Central Bank Speeches</a>. Central bankers' speeches from eight institutions (euro area, US, UK, Japan, Canada, Sweden, Switzerland, Austria) since 1997, cleaned and aligned across institutions.</li>
+        <li><a href="https://www.kaggle.com/datasets/davidgauthier/fomc-conferences">FOMC Press Conferences</a>. The Chair's answers at FOMC press conferences since 2015, as text and audio.</li>
+        <li><a href="https://www.kaggle.com/datasets/davidgauthier/macro-announcements">Macro Announcements</a>. Macroeconomic data releases, each paired with the consensus forecast that preceded it.</li>
+        <li><a href="https://www.kaggle.com/datasets/davidgauthier/glassdoor-job-reviews">Glassdoor Job Reviews</a>. UK job descriptions and employee ratings (work-life balance, income, culture and more) since 2008, released in two parts: <a href="https://www.kaggle.com/datasets/davidgauthier/glassdoor-job-reviews">part 1</a>, <a href="https://www.kaggle.com/datasets/davidgauthier/glassdoor-job-reviews-2">part 2</a>.</li>
+      </ul>
     </section>
 
     <section>
       <h2>Research code</h2>
-      <p class="section-note">Toolboxes I maintain for macroeconomic estimation.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th scope="col">Toolbox</th><th scope="col">What it does</th><th scope="col">Language</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><a href="https://github.com/davidgaut/SignRestrictionVAR">SignRestrictionVAR</a></td>
-              <td>Sign-restriction VAR estimation and identification</td>
-              <td class="num">Julia</td>
-            </tr>
-            <tr>
-              <td><a href="https://github.com/davidgaut/IRF_Matching">IRF_Matching</a></td>
-              <td>Bayesian impulse-response matching with Dynare</td>
-              <td class="num">Matlab / Dynare</td>
-            </tr>
-            <tr>
-              <td><a href="https://github.com/davidgaut/Risky-Steady-State-with-Dynare">Risky Steady State</a></td>
-              <td>Computes the risky steady state from a Dynare model</td>
-              <td class="num">Matlab / Dynare</td>
-            </tr>
-            <tr>
-              <td><a href="https://github.com/davidgaut/Dynare_Utilities/tree/master/Helpers/DynareModif">Frequency-Domain Estimation</a></td>
-              <td>Spectral-density estimation routines for Dynare models</td>
-              <td class="num">Matlab / Dynare</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="prose">Toolboxes I maintain for macroeconomic estimation. In Julia, <a href="https://github.com/davidgaut/SignRestrictionVAR">SignRestrictionVAR</a> estimates and identifies sign-restricted VARs. For Dynare in Matlab: <a href="https://github.com/davidgaut/IRF_Matching">IRF_Matching</a> for Bayesian impulse-response matching, a routine that computes a model's <a href="https://github.com/davidgaut/Risky-Steady-State-with-Dynare">risky steady state</a>, and <a href="https://github.com/davidgaut/Dynare_Utilities/tree/master/Helpers/DynareModif">frequency-domain estimation</a> based on the spectral density.</p>
     </section>
 
     <section>
       <h2>Prediction competitions</h2>
-      <p class="section-note">Full record on <a href="https://www.kaggle.com/davidgauthier/competitions">Kaggle</a>.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th scope="col">Competition</th><th scope="col">Task</th><th scope="col">Result</th><th scope="col">Year</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>AMF</td><td>European taxonomy text classification (NLP)</td><td class="rank">top 1%</td><td class="num">2023</td></tr>
-            <tr><td><a href="https://www.kaggle.com/competitions/predict-energy-behavior-of-prosumers">Enefit</a></td><td>Predicting the energy behaviour of prosumers</td><td class="rank">top 5%</td><td class="num">2024</td></tr>
-            <tr><td><a href="https://github.com/davidgaut/Natixis_2022">Natixis</a></td><td>Asset returns from central bankers' speeches (NLP)</td><td class="rank">top 5%</td><td class="num">2022</td></tr>
-            <tr><td><a href="https://github.com/davidgaut/CFM_DC">Capital Fund Management</a></td><td>End-of-day stock auction volumes</td><td class="rank">top 5%</td><td class="num">2021</td></tr>
-            <tr><td><a href="https://www.kaggle.com/competitions/optiver-realized-volatility-prediction">Optiver</a></td><td>Realised volatility prediction</td><td class="rank">top 10%</td><td class="num">2021</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="prose">I also take part in prediction competitions. Best results: top 1% in the AMF challenge on European-taxonomy text classification (2023); top 5% in <a href="https://github.com/davidgaut/Natixis_2022">Natixis</a> (asset returns from central bankers' speeches, 2022), <a href="https://www.kaggle.com/competitions/predict-energy-behavior-of-prosumers">Enefit</a> (energy behaviour of prosumers, 2024) and <a href="https://github.com/davidgaut/CFM_DC">Capital Fund Management</a> (end-of-day stock auction volumes, 2021); top 10% in <a href="https://www.kaggle.com/competitions/optiver-realized-volatility-prediction">Optiver</a> (realised volatility, 2021). Full record on <a href="https://www.kaggle.com/davidgauthier/competitions">Kaggle</a>.</p>
     </section>
 
     <section>
@@ -485,6 +360,8 @@
       </div>
       <p class="section-note">Refereeing for the <em>Journal of Money, Credit and Banking</em>, the <em>Quarterly Review of Economics and Finance</em> and <em>Macroeconomic Dynamics</em>. Full detail in the <a href="cv.pdf" data-goatcounter-click="download-cv.pdf">CV</a>.</p>
     </section>
+
+    <p class="updated">Last updated December 2026.</p>
 
   </main>
 </div>
